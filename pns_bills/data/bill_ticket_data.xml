@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <function model="ai.context" name="_import_all_from_module"
+                  eval="[True, 'pns_bills']"/>
+        <function model="bill.ticket" name="_take_over_secretary"/>
+        <!-- A ticket with no row in Scans gets one, on install and on every update. -->
+        <function model="bill.ticket" name="_scan_missing"/>
+    </data>
+</odoo>

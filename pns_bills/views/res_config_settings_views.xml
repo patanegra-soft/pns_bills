@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_bills" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.bills</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="pns_secretary.res_config_settings_view_form_secretary_mcp"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='mcp_agent_secretary']" position="after">
+                <setting id="bill_expense_accounts" string="Billables"
+                         help="If set, the billable account list only shows accounts whose code starts with this. Empty shows every account. Recent shows this many accounts from the latest bills made from billables, in account order.">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label for="bill_expense_account_prefix" class="col-lg-4 o_light_label"/>
+                            <field name="bill_expense_account_prefix" class="col-lg-2"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="bill_recent_account_limit" class="col-lg-4 o_light_label"/>
+                            <field name="bill_recent_account_limit" class="col-lg-2"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="bill_pay_link_minutes" class="col-lg-4 o_light_label"/>
+                            <field name="bill_pay_link_minutes" class="col-lg-2"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

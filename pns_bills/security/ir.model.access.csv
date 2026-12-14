@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bill_ticket_user,bill.ticket.user,model_bill_ticket,base.group_user,0,0,1,0
+access_bill_ticket_invoice,bill.ticket.invoice,model_bill_ticket,account.group_account_invoice,1,1,1,1
+access_bill_ticket_spender_invoice,bill.ticket.spender.invoice,model_bill_ticket_spender,account.group_account_invoice,1,1,1,1
+access_bill_ticket_spender_user,bill.ticket.spender.user,model_bill_ticket_spender,account.group_account_user,1,1,1,1
+access_bill_ticket_bill_invoice,bill.ticket.bill.invoice,model_bill_ticket_bill,account.group_account_invoice,1,1,1,1
+access_bill_ticket_bill_user,bill.ticket.bill.user,model_bill_ticket_bill,account.group_account_user,1,1,1,1
+access_bill_ticket_bill_recent_invoice,bill.ticket.bill.recent.invoice,model_bill_ticket_bill_recent,account.group_account_invoice,1,1,1,1
+access_bill_ticket_bill_recent_user,bill.ticket.bill.recent.user,model_bill_ticket_bill_recent,account.group_account_user,1,1,1,1
+access_bill_ticket_vendor_invoice,bill.ticket.vendor.invoice,model_bill_ticket_vendor,account.group_account_invoice,1,1,1,1
+access_bill_ticket_vendor_user,bill.ticket.vendor.user,model_bill_ticket_vendor,account.group_account_user,1,1,1,1
+access_bill_ticket_tools_invoice,bill.ticket.tools.invoice,model_bill_ticket_tools,account.group_account_invoice,1,1,1,1
+access_bill_ticket_tools_user,bill.ticket.tools.user,model_bill_ticket_tools,account.group_account_user,1,1,1,1
+access_bill_ticket_reread_invoice,bill.ticket.reread.invoice,model_bill_ticket_reread,account.group_account_invoice,1,1,1,1
+access_bill_ticket_reread_user,bill.ticket.reread.user,model_bill_ticket_reread,account.group_account_user,1,1,1,1
+access_bill_ticket_link_invoice,bill.ticket.link.invoice,model_bill_ticket_link,account.group_account_invoice,1,1,1,1
+access_bill_ticket_link_user,bill.ticket.link.user,model_bill_ticket_link,account.group_account_user,1,1,1,1

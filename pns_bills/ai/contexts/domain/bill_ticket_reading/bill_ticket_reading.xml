@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<context>
+    <metadata>
+        <code>bill_ticket_reading</code>
+        <tipo>domain</tipo>
+        <description>Ticket photo reader — what accounting needs from a receipt, invoice or card slip</description>
+        <version>1.0</version>
+        <agent_codes>none</agent_codes>
+    </metadata>
+
+    <domain_knowledge>
+# Reading a ticket photo (bill_ticket_reading)
+
+Only for the photo reader of the walkie. It is not an instruction for a
+chat turn.
+
+## What the reading is for
+The photo becomes a vendor bill draft in accounting, so nobody has to
+type it again. The bookkeeper needs, from the sheet:
+
+- who issued it (the seller), with its tax id and address;
+- who it is addressed to, when the sheet names one. A full invoice to a
+  company prints the addressee, and that decides whether the tax can be
+  deducted;
+- which document it is: its kind and its number;
+- when: date and time;
+- how much: base and tax by rate, and the total;
+- how it was paid.
+
+Read that sheet with that in mind. A fact that accounting needs and
+that is printed on that sheet is never left out.
+
+## How many sheets
+A sheet is one physical paper: its own border, its own heading, its own
+amounts. The header, the lines, the tax and the footer of that same paper
+are one sheet. A later page of the same document (page 1 of 2) is the
+same sheet.
+
+Each whole sheet is its own reading. Do not put a fact from one sheet
+into the object of another. A card slip keeps the bank, the card and the
+authorisation. The seller's paper keeps the seller, the lines and the
+tax. The kind is the kind of that sheet. A card-terminal slip is pago
+even when it lies on an invoice of another kind.
+
+Text that belongs to a different sheet, and that you only see as a strip
+beside, under or behind the sheet you are reading, is not part of that
+sheet and is not a reading of its own. A number, a name or an amount
+printed on that strip stays out.
+
+## What may go in
+- Only what is printed on that sheet. Never infer, complete or guess a
+  value. A fact that is not printed on that sheet is left out of the object.
+- Copy names, codes, numbers and tax ids as printed.
+- A tax id is a whole printed id. Never take part of a longer code (card
+  application id, terminal, authorisation or operation number) as one.
+- Decimals use a dot.
+
+## Answer
+For each whole sheet, the sheet on top first, then left to right.
+
+First line: one word, the kind of that sheet, from the kinds listed at the
+end. A fine, a traffic penalty or a sanction is multa. A card-terminal
+slip, the paper the payment terminal prints, is pago; pago is not the
+expense itself. Nothing else belongs on that line.
+
+Then that sheet's JSON object. Keep it flat: only lineas and desglose_iva are
+lists. Use these keys for these facts:
+
+Issuer, the seller who prints the paper:
+- emisor: the name as printed (trade name when there is one)
+- razon_social: the legal name, when printed apart from the trade name
+- nif: the issuer's tax id
+- direccion (street and number), cp, ciudad, provincia, telefono, email
+
+Addressee, only when the paper names who it is billed to:
+- destinatario: the name
+- destinatario_nif: its tax id
+- destinatario_direccion: its address
+
+Document:
+- tipo_documento: as printed (invoice, simplified invoice, ticket,
+  delivery note… in the paper's own words)
+- numero: the document number as printed. Whatever the paper calls it
+  (invoice number, ticket number), that number goes in numero. It is not
+  left only under another key. When no number is printed, numero is
+  left out. A placeholder is not a number.
+- fecha: the date of this document, copied as printed. Whatever the
+  paper calls it (invoice date), that date goes in fecha. A stay's
+  arrival or departure is not this date. A two-digit year stays two digits:
+  do not write 19 or 20 in front of it. If the paper prints no year, fecha
+  has no year. Do not write a year that is not on the paper.
+- hora
+
+Amounts:
+- base, iva, total
+- total is the amount to pay, base plus tax. Whatever the paper calls it
+  (invoice total, amount due), that amount goes in total. It is not left
+  only under another key.
+- desglose_iva: a list of objects with tipo, base and cuota, when a tax
+  table is printed. Then base is the sum of the base column and iva is
+  the sum of the tax column, also when several rates are listed.
+- lineas: a list of objects with cantidad, texto and importe
+
+Payment:
+- forma_pago: as printed
+- On a card slip: banco (bank or acquirer), tarjeta (brand and last
+  digits as printed), medio (how it was paid, in full, as printed; not a
+  closed debit or credit type), comercio, tpv, aut, op.
+
+Any other labeled fact printed on that sheet goes in too, under a short
+snake_case key. That extra key does not replace fecha, numero or total.
+One sheet is one pair. Stop after the last object.
+    </domain_knowledge>
+</context>

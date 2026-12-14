@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="tdm-reservation" content="0"/>
+<title>Billables</title>
+</head>
+<body>
+<style>
+  .pns-apps {
+    --apps-brand: #875A7B;
+    --apps-accent: #C4A35A;
+    --apps-ink: #2B2A29;
+    --apps-muted: #5c6570;
+    --apps-line: #d7deea;
+    --apps-paper: #f4f7fb;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 28px 20px 40px;
+    color: var(--apps-ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+  }
+  .pns-apps * { box-sizing: border-box; }
+  .pns-apps-hero {
+    text-align: center;
+    padding: 8px 0 28px;
+    border-bottom: 4px solid var(--apps-accent);
+  }
+  .pns-apps-hero img {
+    width: 112px;
+    height: 112px;
+    border-radius: 26px;
+    border: 3px solid var(--apps-brand);
+    background: #fff;
+    display: block;
+    margin: 0 auto 16px;
+  }
+  .pns-apps-hero h1 {
+    margin: 0 0 8px;
+    color: var(--apps-brand);
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .pns-apps-hero p {
+    margin: 0 auto;
+    max-width: 36em;
+    color: var(--apps-muted);
+    font-size: 1.05rem;
+  }
+  .pns-apps-card {
+    margin-top: 22px;
+    padding: 20px 22px 18px;
+    background: #fff;
+    border: 1px solid var(--apps-line);
+    border-radius: 14px;
+  }
+  .pns-apps-card.alt { background: var(--apps-paper); }
+  .pns-apps-card h2 {
+    margin: 0 0 12px;
+    color: var(--apps-brand);
+    font-size: 1.15rem;
+  }
+  .pns-apps-card p { margin: 0 0 10px; }
+  .pns-apps-card p:last-child { margin-bottom: 0; }
+  .pns-apps-grid { display: block; }
+  .pns-apps-grid ul { margin: 0; padding-left: 1.15em; }
+  .pns-apps-grid li { margin: 0 0 10px; }
+  .pns-apps-grid li:last-child { margin-bottom: 0; }
+  .pns-apps table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .pns-apps th, .pns-apps td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--apps-line);
+    vertical-align: top;
+  }
+  .pns-apps th {
+    background: var(--apps-brand);
+    color: #fff;
+    font-weight: 600;
+  }
+  .pns-apps tr:nth-child(even) td { background: #eef3f9; }
+  .pns-apps code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.88em;
+    background: #e8eef6;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .pns-apps-foot {
+    margin-top: 18px;
+    color: var(--apps-muted);
+    font-size: 0.92rem;
+  }
+  .pns-apps-foot a { color: var(--apps-brand); }
+  .pns-apps-steps { margin: 0; padding-left: 1.2em; }
+  .pns-apps-steps li { margin: 0 0 8px; }
+  .pns-apps-series { margin: 4px 0 10px; }
+  .pns-apps-series span {
+    display: inline-block;
+    margin: 0 6px 6px 0;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: var(--apps-brand);
+    color: #fff;
+  }
+  @media (min-width: 700px) {
+    .pns-apps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 28px;
+    }
+  }
+</style>
+<div class="pns-apps">
+  <header class="pns-apps-hero">
+    <img src="icon.png" alt="Billables"/>
+    <h1>Billables</h1>
+    <p>Tickets, receipts and bills someone handed in, waiting for the accountant.</p>
+  </header>
+
+  <section class="pns-apps-card">
+    <h2>Where to configure</h2>
+    <p>
+      <strong>Settings</strong>, in the Secretary block, under <strong>Billables</strong>: which
+      expense accounts the bill form offers, how many recent accounts it shows, and how many
+      minutes may pass between a ticket and the card slip that paid it.
+    </p>
+    <p>
+      The reading uses the AI providers your company already set up for the Secretary agent.
+      Each receipt costs the tokens of its reading on your own provider; there is no fee per document.
+    </p>
+  </section>
+
+  <section class="pns-apps-card alt">
+    <h2>What it is</h2>
+    <p>
+      The accountant's tray of supplier paper. Whoever spends hands in the ticket: a photo
+      from the phone, a PDF or a picture. The AI reads it. The accountant checks the row
+      and makes the bill, one ticket at a time, and the row keeps the link to that bill.
+      Capture and posting stay apart.
+    </p>
+  </section>
+
+  <section class="pns-apps-card">
+    <h2>What it does</h2>
+    <div class="pns-apps-grid">
+      <ul>
+        <li><strong>From the phone</strong> &mdash; the ticket pile of the Secretary walkie files here: take the photo, it is read and shows up in <strong>Accounting &rarr; Vendors &rarr; Billable</strong>.</li>
+        <li><strong>From a file</strong> &mdash; <em>Create from PDF or picture</em> reads a supplier invoice the same way. A PDF with text is read from its text.</li>
+        <li><strong>Create bill</strong> &mdash; a draft vendor bill with the vendor found by tax id, the date, the reference, the lines and the closest purchase tax. You post it.</li>
+      </ul>
+      <ul>
+        <li><strong>Card slips</strong> &mdash; the card-terminal slip goes onto the ticket it paid: same cents, same day, a near clock and the same place.</li>
+        <li><strong>Tidy up</strong> &mdash; read a ticket again, say who paid it, merge two sheets of one document.</li>
+        <li><strong>Scans</strong> &mdash; each ticket has its row in Scans, with the photos and what was read.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pns-apps-card">
+    <h2>What it does not do</h2>
+    <ul>
+      <li>Post a bill: it leaves a draft; the accountant posts it, as always.</li>
+      <li>Bring its own AI: it reads with the providers configured in the AI engine.</li>
+      <li>Draw the pages of a scanned PDF on its own: that needs a page renderer on the Odoo server (PyMuPDF, or <code>pdftoppm</code> from poppler-utils). Without it, the tool says so instead of making an empty row.</li>
+    </ul>
+  </section>
+
+  <section class="pns-apps-card">
+    <h2>How to install</h2>
+    <ol class="pns-apps-steps">
+      <li>Install <code>pns_bills</code>. It brings <code>account</code>, <code>pns_base</code>, <code>pns_ai_mcp</code>, <code>pns_scan</code> and <code>pns_secretary</code>.</li>
+      <li>Give the Secretary agent a provider that reads pictures, in the AI engine.</li>
+      <li>Open the Secretary walkie on the phone and take the photo of a ticket.</li>
+    </ol>
+  </section>
+
+  <section class="pns-apps-card">
+    <h2>Odoo versions</h2>
+    <p class="pns-apps-series">
+      <span>14.0</span><span>15.0</span><span>16.0</span><span>17.0</span><span>18.0</span><span>19.0</span><span>20.0</span>
+    </p>
+    <p>
+      Each one tested, with its flat branch.
+      Odoo 13 and older are not supported: Patanegra Soft Suite starts where
+      its AI can run (OWL for the chat, Python 3.7 for the engine).
+    </p>
+  </section>
+
+  <section class="pns-apps-card">
+    <h2>Source code</h2>
+    <p>On GitHub: <a href="https://github.com/patanegra-soft/pns_bills">patanegra-soft/pns_bills</a>.</p>
+    <ul>
+      <li><code>main</code> is one tree for every series: shared code in <code>common/</code> and one stack per OWL generation (<code>owl1</code> for Odoo 14 and 15, <code>owl2</code> for 16 to 19, <code>owl3</code> for 20). Clone it to maintain several Odoo versions from one place.</li>
+      <li><code>./install_flat.sh 19.0 &lt;dir&gt;</code> builds the flat module of a series. The branches <code>14.0</code> to <code>20.0</code> are that result, ready for the addons path.</li>
+      <li>Tests without a database (<code>unit_tests/</code>, pytest) live in <code>main</code>.</li>
+    </ul>
+    <p>Bugs: an issue, with the bug form. Ideas and questions: Discussions.</p>
+  </section>
+
+  <section class="pns-apps-card alt">
+    <h2>License</h2>
+    <p class="pns-apps-foot">Part of Patanegra Soft Suite.</p>
+    <p class="pns-apps-foot">
+      <a href="https://patanegra.com">PATANEGRA Soft</a>&trade;
+      &mdash; Apache License 2.0 (OSI approved). See <a href="LICENSE">LICENSE</a>
+      and <a href="NOTICE">NOTICE</a>.
+      PATANEGRA Soft and PATANEGRA Soft Suite are trademarks of
+      PATANEGRA Soft SL. The Apache license does not grant trademark rights.
+    </p>
+  </section>
+</div>
+</body>
+</html>

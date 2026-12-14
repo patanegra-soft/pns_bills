@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ideas and questions
+    url: https://github.com/patanegra-soft/pns_bills/discussions
+    about: Feature ideas, how-to questions and general talk.
+  - name: Security report
+    url: https://github.com/patanegra-soft/pns_bills/security/advisories/new
+    about: Report a vulnerability privately. Never in a public issue.
+  - name: Commercial
+    url: https://patanegra.com
+    about: Support contracts and everything that is not a bug.

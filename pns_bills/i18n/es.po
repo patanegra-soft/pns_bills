@@ -1,0 +1,1067 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pns_bills
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 12:00:00+0000\n"
+"PO-Revision-Date: 2026-12-06 12:00:00+0000\n"
+"Last-Translator: PATANEGRA Soft\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "%(user)s in %(app)s"
+msgstr "%(user)s en %(app)s"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "%s has no photo."
+msgstr "%s no tiene foto."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "%s was not read (%s)."
+msgstr "No se ha leído %s (%s)."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "%s: already stored."
+msgstr "%s: ya estaba guardado."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "%s: created from its page pictures."
+msgstr "%s: creado desde las imágenes de sus páginas."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "%s: created from its text."
+msgstr "%s: creado desde su texto."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "%s: created from the picture."
+msgstr "%s: creado desde la imagen."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "%s: neither a PDF nor a picture."
+msgstr "%s: no es ni un PDF ni una imagen."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "neither a PDF nor a picture"
+msgstr "no es ni un PDF ni una imagen"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "%s: not read (%s)."
+msgstr "%s: no leído (%s)."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "A billed ticket is not read again."
+msgstr "Un ticket ya facturado no se vuelve a leer."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Add at least one PDF or picture."
+msgstr "Añade al menos un PDF o una imagen."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Amount"
+msgstr "Importe"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__pay_bank
+msgid "Bank"
+msgstr "Banco"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Bill one ticket at a time."
+msgstr "Factura un ticket cada vez."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.actions.act_window,name:pns_bills.action_bill_ticket_tools
+#: model:ir.model,name:pns_bills.model_bill_ticket_tools
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_tools_form
+msgid "Billable tools"
+msgstr "Herramientas de facturables"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Capture location"
+msgstr "Ubicación de captura"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__pay_card
+msgid "Card"
+msgstr "Tarjeta"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Changed in Odoo"
+msgstr "Cambiado en Odoo"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Corrected by hand"
+msgstr "Corregido a mano"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__ticket_date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Drag onto its ticket"
+msgstr "Arrastrar a su ticket"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__issuer_vat
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
+msgid "Establishment VAT"
+msgstr "NIF del establecimiento"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_bill__account_id
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_bill_recent__account_id
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_bill_recent__name
+msgid "Expense account"
+msgstr "Cuenta de gasto"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Fields someone changed in Odoo. Pressing Odoo again or reading the photo again leaves them as they are."
+msgstr "Campos que alguien ha cambiado en Odoo. Volver a pulsar Odoo o volver a leer la foto los deja como están."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_form
+msgid "Find vendor"
+msgstr "Buscar proveedor"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__pay_debit_credit
+msgid "How paid"
+msgstr "Medio de pago"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Issuer"
+msgstr "Emisor"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Lines"
+msgstr "Líneas"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model,name:pns_bills.model_bill_ticket_link
+#: model:ir.ui.view,arch_db:pns_bills.view_bill_ticket_link_form
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_link_form
+msgid "Linked payments"
+msgstr "Pagos enlazados"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Location"
+msgstr "Ubicación"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Matching vendors"
+msgstr "Proveedores que coinciden"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__pay_merchant
+msgid "Merchant"
+msgstr "Comercio"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "More than one contact has this VAT. Choose the vendor on the bill."
+msgstr "Hay más de un contacto con este NIF. Elige el proveedor del borrador."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "New vendor"
+msgstr "Nuevo proveedor"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "No payment match found."
+msgstr "Ninguna coincidencia de pago encontrada."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__company_vat
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
+msgid "Our VAT"
+msgstr "Nuestro NIF"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__pay_total
+msgid "Payment"
+msgstr "Pago"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Payment location"
+msgstr "Ubicación del pago"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.actions.server,name:pns_bills.action_server_reread
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_reread_form
+msgid "Read again"
+msgstr "Volver a leer"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Select at least one ticket."
+msgstr "Marca al menos un ticket."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Select payments and press Unlink again."
+msgstr "Selecciona pagos y vuelve a pulsar Desvincular."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__pay_sn
+msgid "Serial"
+msgstr "Serie"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Someone edited the bill in Odoo. The phone keeps the row locked."
+msgstr "Alguien ha editado la factura en Odoo. El teléfono deja la fila bloqueada."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__pay_tvp
+msgid "TPV"
+msgstr "TPV"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "That tax id belongs to this company."
+msgstr "Ese NIF es el de esta empresa."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "The amounts do not match."
+msgstr "Los importes no coinciden."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "The selection has %s payments. None matches a ticket."
+msgstr "La selección tiene %s pagos. Ninguno coincide con un ticket."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "The vendor needs a name."
+msgstr "El proveedor necesita un nombre."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "There is no linked payment in the selection."
+msgstr "En la selección no hay ningún pago vinculado."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "There is no payment in the selection."
+msgstr "En la selección no hay ningún pago."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "This ticket is already billed."
+msgstr "Este ticket ya está facturado."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Tickets"
+msgstr "Tickets"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Tickets are ready."
+msgstr "Los tickets están listos."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__ticket_time
+msgid "Time"
+msgstr "Hora"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
+msgid "Total"
+msgstr "Total"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Unlink the marked payments?"
+msgstr "¿Desvincular los pagos marcados?"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Vendor bill"
+msgstr "Factura de proveedor"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Vendor bills"
+msgstr "Facturas de proveedor"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Voice note from the app (payment): %s"
+msgstr "Nota de voz de la app (pago): %s"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Voice note from the app (purchase): %s"
+msgstr "Nota de voz de la app (compra): %s"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "When"
+msgstr "Cuándo"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Who"
+msgstr "Quién"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "no amount was found in it"
+msgstr "no se encontró ningún importe"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "the reader returned nothing"
+msgstr "el lector no devolvió nada"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "this server could not take text or page pictures out of it"
+msgstr "este servidor no pudo sacar de él ni texto ni imágenes de página"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "this server has no PDF renderer: install poppler-utils (pdftoppm) or PyMuPDF so pages without text can be drawn and read"
+msgstr "este servidor no tiene renderizador de PDF: instala poppler-utils (pdftoppm) o PyMuPDF para poder dibujar y leer las páginas sin texto"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "unexpected error"
+msgstr "error inesperado"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/res_partner.py:0
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_partner_tree_bill_ticket
+msgid "Correct the name"
+msgstr "Corregir el nombre"
+
+#. module: pns_bills
+#. odoo-javascript
+#. openerp-web
+#: code:addons/pns_bills/static/src/js/bill_ticket_tools.js:0
+msgid "Tools"
+msgstr "Herramientas"
+
+#. module: pns_bills
+#: model:ir.actions.act_window,name:pns_bills.action_bill_ticket
+#: model:ir.ui.menu,name:pns_bills.menu_bill_ticket
+msgid "Billable"
+msgstr "Facturables"
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_bill
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_form
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_tree
+msgid "Create bill"
+msgstr "Crear factura"
+
+#. module: pns_bills
+#: model:ir.actions.server,name:pns_bills.action_server_link_pays
+msgid "Link payments"
+msgstr "Vincular pagos"
+
+#. module: pns_bills
+#: model:ir.actions.server,name:pns_bills.action_server_merge
+msgid "Merge documents"
+msgstr "Fundir documentos"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.actions.server,name:pns_bills.action_server_set_spender
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_spender
+msgid "Set who paid"
+msgstr "Establecer pagador"
+
+#. module: pns_bills
+#: model:ir.actions.server,name:pns_bills.action_server_unlink_pays
+msgid "Unlink payments"
+msgstr "Desvincular pagos"
+
+#. module: pns_bills
+#: model:ir.model,name:pns_bills.model_bill_ticket
+msgid "Billable ticket"
+msgstr "Facturable"
+
+#. module: pns_bills
+#: model:ir.model,name:pns_bills.model_bill_ticket_bill
+msgid "Expense account for a ticket bill"
+msgstr "Cuenta de gasto para la factura de un ticket"
+
+#. module: pns_bills
+#: model:ir.model,name:pns_bills.model_bill_ticket_bill_recent
+msgid "Recently used expense account"
+msgstr "Cuenta de gasto usada hace poco"
+
+#. module: pns_bills
+#: model:ir.model,name:pns_bills.model_bill_ticket_reread
+msgid "Read billables again"
+msgstr "Volver a leer facturables"
+
+#. module: pns_bills
+#: model:ir.model,name:pns_bills.model_bill_ticket_spender
+msgid "Who paid for these tickets"
+msgstr "Quién pagó estos tickets"
+
+#. module: pns_bills
+#: model:ir.model,name:pns_bills.model_bill_ticket_vendor
+msgid "New vendor for a ticket"
+msgstr "Nuevo proveedor para un ticket"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__amount_tax
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
+msgid "VAT"
+msgstr "IVA"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__amount_total
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__to_bill
+msgid "To bill"
+msgstr "A facturar"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__amount_untaxed
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__document_text
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
+msgid "Untaxed"
+msgstr "Base"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__billed_at
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
+msgid "Billed at"
+msgstr "Facturado el"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__concept
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
+msgid "Concept"
+msgstr "Concepto"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__has_payment
+msgid "Payment slip"
+msgstr "Recibo de pago"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__image
+msgid "Image"
+msgstr "Imagen"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__is_billed
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
+msgid "Billed"
+msgstr "Facturado"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__is_invoice
+msgid "Our tax ID"
+msgstr "Nuestro NIF"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__issuer_name
+msgid "Name on the ticket"
+msgstr "Nombre en el ticket"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__legacy_id
+msgid "Old ticket"
+msgstr "Ticket antiguo"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__move_id
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
+msgid "Bill"
+msgstr "Factura"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__pay_note
+msgid "Payment note"
+msgstr "Nota del pago"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__pay_when
+msgid "Paid at"
+msgstr "Pagado el"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__scan_no
+msgid "Scan"
+msgstr "Nº de escaneo"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__scan_reading
+msgid "Scanned data"
+msgstr "Datos escaneados"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__sender_id
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
+msgid "Sent by"
+msgstr "Enviado por"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__sent_at
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
+msgid "Sent at"
+msgstr "Enviado"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__slip_reading
+msgid "Payment slip reading"
+msgstr "Lectura del justificante"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__source_batch_id
+msgid "Capture batch"
+msgstr "Lote de captura"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__spender_id
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
+msgid "Spent by"
+msgstr "Gasto de"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__ticket_number
+msgid "Ticket number"
+msgstr "Número de ticket"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__vendor_id
+msgid "Vendor on the bill"
+msgstr "Proveedor del borrador"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__voice_note
+msgid "Voice note"
+msgstr "Nota de voz"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_bill__recent_ids
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_bill__recent_pick
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_bill
+msgid "Recent"
+msgstr "Recientes"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_tools__created_ids
+msgid "Created"
+msgstr "Creados"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_tools__made
+msgid "Billables made"
+msgstr "Facturables creados"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_tools__pdf_ids
+msgid "PDFs or pictures"
+msgstr "PDF o imágenes"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_tools__pending
+msgid "Files left"
+msgstr "Ficheros pendientes"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_tools__result
+msgid "Result"
+msgstr "Resultado"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_tools__state
+msgid "State"
+msgstr "Estado"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_tools__total
+msgid "Files sent"
+msgstr "Ficheros enviados"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_vendor__city
+msgid "City"
+msgstr "Ciudad"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_vendor__country_id
+msgid "Country"
+msgstr "País"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_vendor__email
+msgid "Email"
+msgstr "Correo"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_vendor__phone
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_vendor__state_id
+msgid "Province"
+msgstr "Provincia"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_vendor__street
+msgid "Street"
+msgstr "Dirección"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_vendor__vat
+msgid "Tax ID"
+msgstr "NIF"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket_vendor__zip
+msgid "ZIP"
+msgstr "Código postal"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_res_config_settings__bill_expense_account_prefix
+msgid "Expense account prefix"
+msgstr "Prefijo de la cuenta de gasto"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_res_config_settings__bill_recent_account_limit
+msgid "Recent accounts"
+msgstr "Cuentas recientes"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_res_partner__bill_for_ticket
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_partner_form_bill_ticket
+msgid "Use for this ticket"
+msgstr "Usar en este ticket"
+
+#. module: pns_bills
+#: model:ir.model.fields,help:pns_bills.field_bill_ticket__company_vat
+msgid "This company's VAT, when the document prints it."
+msgstr "El NIF de esta empresa, cuando el documento lo trae."
+
+#. module: pns_bills
+#: model:ir.model.fields,help:pns_bills.field_bill_ticket__is_invoice
+msgid "The document carries this company's tax ID."
+msgstr "El documento lleva el NIF de esta empresa."
+
+#. module: pns_bills
+#: model:ir.model.fields,help:pns_bills.field_bill_ticket__legacy_id
+msgid "The Secretary ticket this row was imported from."
+msgstr "El ticket de Secretary del que se importó esta fila."
+
+#. module: pns_bills
+#: model:ir.model.fields,help:pns_bills.field_bill_ticket__pay_debit_credit
+msgid "How it was paid as printed. Any scheme the slip shows, not a debit or credit list."
+msgstr "Cómo se pagó, tal como viene en el ticket. El esquema que ponga el papel, no una lista débito o crédito."
+
+#. module: pns_bills
+#: model:ir.model.fields,help:pns_bills.field_bill_ticket__scan_reading
+msgid "The reading as the phone shares it: the kind, then every fact read on the photo."
+msgstr "La lectura tal como la comparte el teléfono: el tipo y después cada dato leído en la foto."
+
+#. module: pns_bills
+#: model:ir.model.fields,help:pns_bills.field_bill_ticket__slip_reading
+msgid "The card slip that pays this ticket, as the phone shares it."
+msgstr "El justificante de tarjeta que paga este ticket, tal como lo comparte el teléfono."
+
+#. module: pns_bills
+#: model:ir.model.fields,help:pns_bills.field_bill_ticket__source_batch_id
+msgid "The capture pile on the phone this ticket was sent from. Another pile of the same person does not take it."
+msgstr "El lote de captura del teléfono del que salió este ticket. Otro lote de la misma persona no se lo queda."
+
+#. module: pns_bills
+#: model:ir.model.fields,help:pns_bills.field_res_config_settings__bill_expense_account_prefix
+msgid "If set, the billable account list only shows accounts whose code starts with this. Empty shows every account."
+msgstr "Si tiene valor, la lista de cuentas facturables solo enseña las que empiezan por esto. Vacío enseña todas."
+
+#. module: pns_bills
+#: model:ir.model.fields,help:pns_bills.field_res_config_settings__bill_recent_account_limit
+msgid "How many expense accounts Recent shows, from the latest bills made from billables. The list is shown in account order."
+msgstr "Cuántas cuentas de gasto enseña Recientes, sacadas de las últimas facturas hechas desde facturables. La lista se enseña por orden de cuenta."
+
+#. module: pns_bills
+#: model:ir.model.fields.selection,name:pns_bills.selection__bill_ticket_link__state__done
+#: model:ir.model.fields.selection,name:pns_bills.selection__bill_ticket_reread__state__done
+#: model:ir.model.fields.selection,name:pns_bills.selection__bill_ticket_tools__state__done
+msgid "Done"
+msgstr "Hecho"
+
+#. module: pns_bills
+#: model:ir.model.fields.selection,name:pns_bills.selection__bill_ticket_reread__state__running
+#: model:ir.model.fields.selection,name:pns_bills.selection__bill_ticket_tools__state__running
+msgid "Reading"
+msgstr "Leyendo"
+
+#. module: pns_bills
+#: model:ir.model.fields.selection,name:pns_bills.selection__bill_ticket_tools__state__draft
+msgid "Ready"
+msgstr "Lista"
+
+#. module: pns_bills
+#: model:ir.ui.view,arch_db:pns_bills.view_account_invoice_filter_tickets
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_account_invoice_filter_tickets
+msgid "From tickets"
+msgstr "Desde tickets"
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.res_config_settings_view_form_bills
+msgid "Billables"
+msgstr "Facturables"
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.res_config_settings_view_form_bills
+msgid "If set, the billable account list only shows accounts whose code starts with this. Empty shows every account. Recent shows this many accounts from the latest bills made from billables, in account order."
+msgstr "Si tiene valor, la lista de cuentas facturables solo enseña las que empiezan por esto. Vacío enseña todas. Recientes enseña estas cuentas, sacadas de las últimas facturas hechas desde facturables, por orden de cuenta."
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_bill
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_spender
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_vendor
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_bill
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_form
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_tree
+msgid "Code or words of the name"
+msgstr "Código o palabras del nombre"
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_form
+msgid "Capture"
+msgstr "Captura"
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_form
+msgid "For the draft"
+msgstr "Para el borrador"
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_form
+msgid "Read from the ticket"
+msgstr "Leído del ticket"
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_form
+msgid "Slip"
+msgstr "Justificante"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_form
+msgid "Ticket"
+msgstr "Ticket"
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_link_form
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_reread_form
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_tools_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
+msgid "Not billed"
+msgstr "No facturado"
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_tools_form
+msgid "Create from PDF or picture"
+msgstr "Crear desde PDF o imagen"
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_tools_form
+msgid "Create from PDF or picture: an invoice or ticket that arrived as a PDF or a photo becomes a billable, read the same way as a phone photo. A PDF with text is read from its text; a scanned one or a photo, from its pictures. Each file is one billable and goes with it."
+msgstr "Crear desde PDF o imagen: una factura o ticket que llegó en PDF o en foto se convierte en facturable, leído igual que una foto del teléfono. Un PDF con texto se lee por su texto; uno escaneado o una foto, por sus imágenes. Cada fichero es un facturable y va con él."
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_tools_form
+msgid "Show created"
+msgstr "Ver creados"
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_tree
+msgid "Receipt"
+msgstr "Recibo"
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_vendor
+msgid "Create vendor"
+msgstr "Crear proveedor"
+
+#. module: pns_bills
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_res_partner_search_bill_ticket
+msgid "From this ticket"
+msgstr "De este ticket"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Choose an expense account."
+msgstr "Elige una cuenta de gasto."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Nothing was billed.\n%s"
+msgstr "No se ha facturado nada.\n%s"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "%s is already billed."
+msgstr "%s ya está facturado."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Select at least two tickets."
+msgstr "Selecciona al menos dos tickets."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "%s and another copy are already billed."
+msgstr "%s y otra copia ya están facturados."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Nothing was billed.\nAn invoice can only be billed on its own."
+msgstr "No se facturó nada.\nUna factura solo se factura sola."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Nothing was billed.\nOnly tickets with the same vendor tax ID can share a bill."
+msgstr "No se facturó nada.\nSolo los tickets con el mismo NIF de proveedor pueden compartir factura."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Nothing was billed.\nThe selection mixes different kinds of ticket."
+msgstr "No se facturó nada.\nLa selección mezcla tipos distintos de ticket."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Choose who paid."
+msgstr "Elige quién pagó."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "%s payments linked."
+msgstr "%s pagos enlazados."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Re-read %s."
+msgstr "Releídos: %s."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Not read: %s."
+msgstr "Sin leer: %s."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "%s %s is now %s."
+msgstr "%s %s ahora es %s."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Another sheet was stored: %s."
+msgstr "De esta foto se ha guardado otra hoja: %s."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "The separate payment record was removed."
+msgstr "El registro de pago suelto se ha quitado."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "this reading is already stored"
+msgstr "esta lectura ya está guardada"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Note"
+msgstr "Nota"
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "File import"
+msgstr "Importación de archivo"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__scan_id
+msgid "Row in Scans"
+msgstr "Fila en Escaneos"
+
+#. module: pns_bills
+#: model:ir.model.fields,field_description:pns_bills.field_res_config_settings__bill_pay_link_minutes
+msgid "Payment and ticket apart (minutes)"
+msgstr "Minutos entre pago y ticket"
+
+#. module: pns_bills
+#: model:ir.model.fields,help:pns_bills.field_res_config_settings__bill_pay_link_minutes
+msgid "A card slip and a ticket of the same amount, day and place are one payment when their printed times are at most this many minutes apart, either way."
+msgstr "Un justificante de tarjeta y un ticket con el mismo importe, día y sitio son el mismo pago si sus horas impresas se separan como mucho estos minutos, antes o después."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Billables come from the phone or from Accounting."
+msgstr "Los facturables llegan desde el teléfono o desde Contabilidad."
+
+#. module: pns_bills
+#. odoo-python
+#: code:addons/pns_bills/models/bill_ticket.py:0
+msgid "Only the files you added here can be read."
+msgstr "Solo se leen los ficheros que has añadido aquí."

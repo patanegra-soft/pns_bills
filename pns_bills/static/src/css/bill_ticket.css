@@ -1,0 +1,82 @@
+/* Recent accounts sit under the picker. Odoo's x2many box is four
+   empty rows tall; this list should grow with what is stored (up to
+   the 20-account buffer), not look like a printer picker. */
+.bill_ticket_bill .o_field_one2many .o_list_view {
+    min-height: 0;
+    max-height: 60vh;
+}
+/* Create bill reads the saved ticket. In edit mode the screen can differ
+   from disk, so the button stays hidden until the form is read-only. */
+.o_form_editable .bill_create_bill {
+    display: none !important;
+}
+/* .o_content is a flex item. Its default minimum is the table, so the
+   list grows past the screen and the column menu sits off to the side.
+   Odoo 14 also writes a pixel width on each header from the cell text,
+   so a timestamp keeps a wide column and the menu never reaches the
+   corner. Drop those widths. The list stays the screen width. */
+.o_view_controller:has(.o_list_view.o_pns_list) > .o_content {
+    min-width: 0;
+    overflow-x: hidden;
+}
+.o_view_controller > .o_content > .o_list_view.o_pns_list {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    position: relative;
+}
+.o_view_controller > .o_content > .o_list_view.o_pns_list > .table-responsive,
+.o_list_view.o_pns_list .o_list_renderer {
+    max-width: 100%;
+    /* No overflow here. overflow-x other than visible turns this box
+       into the scroller, and the column titles (sticky) leave with
+       the rows. The screen scroller is .o_content. */
+}
+.o_list_view.o_pns_list .o_list_table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed;
+}
+.o_list_view.o_pns_list .o_list_table th:not(.o_list_record_selector),
+.o_list_view.o_pns_list .o_list_table td:not(.o_list_record_selector) {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.o_list_view.o_pns_list .o_list_table td:not(.o_list_record_selector) {
+    overflow: hidden;
+}
+.o_list_view.o_pns_list .o_list_table th:not(.o_list_record_selector) {
+    /* clip keeps the ellipsis and does not make the title a scroller.
+       hidden on the sticky cell drops the fixed header. */
+    overflow: clip;
+}
+.o_list_view.o_pns_list .o_list_table th[data-name="sent_at"],
+.o_list_view.o_pns_list .o_list_table td[data-name="sent_at"],
+.o_list_view.o_pns_list .o_list_table th[data-name="billed_at"],
+.o_list_view.o_pns_list .o_list_table td[data-name="billed_at"] {
+    width: 9.5rem !important;
+    max-width: 9.5rem !important;
+}
+.o_list_view.o_pns_list .o_list_table th.o_list_record_selector,
+.o_list_view.o_pns_list .o_list_table td.o_list_record_selector {
+    width: 46px !important;
+    min-width: 46px !important;
+    max-width: 46px !important;
+    overflow: visible !important;
+    text-overflow: clip;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+.o_list_view.o_pns_list .o_optional_columns_dropdown_toggle,
+.o_list_view.o_pns_list .o_optional_columns,
+.o_list_view.o_pns_list .o_optional_columns_dropdown {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    z-index: 3;
+    background: #fff;
+}

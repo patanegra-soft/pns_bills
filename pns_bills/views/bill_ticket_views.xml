@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bill_ticket_tree" model="ir.ui.view">
+        <field name="name">bill.ticket.tree</field>
+        <field name="model">bill.ticket</field>
+        <field name="arch" type="xml">
+            <tree create="false" class="o_pns_list" decoration-success="is_billed"
+                  default_order="is_billed, sent_at desc, id desc">
+                <field name="is_billed" invisible="1"/>
+                <field name="display_name" invisible="1"/>
+                <field name="sent_at" readonly="1" optional="show"/>
+                <field name="sender_id" readonly="1" optional="show"/>
+                <field name="spender_id" optional="show"/>
+                <field name="concept" readonly="1" optional="show"/>
+                <field name="issuer_name" readonly="1" optional="show"/>
+                <field name="vendor_id" optional="show"/>
+                <field name="ticket_number" readonly="1" optional="hide"/>
+                <field name="ticket_date" readonly="1" optional="show"/>
+                <field name="ticket_time" readonly="1" optional="show"/>
+                <field name="has_payment" string="Receipt" readonly="1" optional="show"/>
+                <field name="pay_bank" readonly="1" optional="show"/>
+                <field name="pay_card" readonly="1" optional="show"/>
+                <field name="issuer_vat" readonly="1" optional="show"/>
+                <field name="company_vat" readonly="1" optional="show"/>
+                <field name="amount_untaxed" readonly="1" optional="show"/>
+                <field name="amount_tax" readonly="1" optional="show"/>
+                <field name="amount_total" readonly="1" optional="show"/>
+                <field name="billed_at" readonly="1" optional="show"/>
+                <field name="move_id" widget="pns_row_link" readonly="1" optional="show"/>
+                <field name="legacy_id" readonly="1" optional="hide"/>
+                <button name="action_create_bill" type="object" string="Create bill"
+                        attrs="{'invisible': [('move_id', '!=', False)]}"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bill_ticket_form" model="ir.ui.view">
+        <field name="name">bill.ticket.form</field>
+        <field name="model">bill.ticket</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <button name="action_create_bill" type="object" string="Create bill"
+                            class="oe_highlight bill_create_bill"
+                            attrs="{'invisible': [('move_id', '!=', False)]}"/>
+                </header>
+                <sheet>
+                    <group string="Capture">
+                        <group>
+                            <field name="sent_at"/>
+                            <field name="sender_id"/>
+                            <field name="source_batch_id" readonly="1"/>
+                            <field name="scan_no" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="spender_id"/>
+                            <field name="legacy_id" attrs="{'invisible': [('legacy_id', '=', 0)]}"/>
+                        </group>
+                    </group>
+                    <group string="Read from the ticket">
+                        <group>
+                            <field name="issuer_name"/>
+                            <field name="ticket_number"/>
+                            <field name="ticket_date"/>
+                            <field name="ticket_time"/>
+                            <field name="issuer_vat"/>
+                            <field name="company_vat"/>
+                            <field name="concept"/>
+                            <field name="voice_note"/>
+                            <field name="has_payment"/>
+                            <field name="pay_note"
+                                      attrs="{'invisible': [('has_payment', '=', False), ('concept', '!=', 'pago')]}"/>
+                        </group>
+                        <group>
+                            <field name="amount_untaxed"/>
+                            <field name="amount_tax"/>
+                            <field name="amount_total"/>
+                            <field name="pay_total" readonly="1"
+                                      attrs="{'invisible': [('has_payment', '=', False), ('concept', '!=', 'pago')]}"/>
+                            <field name="pay_when" readonly="1"
+                                      attrs="{'invisible': [('has_payment', '=', False), ('concept', '!=', 'pago')]}"/>
+                            <field name="pay_bank" readonly="1"
+                                      attrs="{'invisible': [('has_payment', '=', False), ('concept', '!=', 'pago')]}"/>
+                            <field name="pay_card" readonly="1"
+                                      attrs="{'invisible': [('has_payment', '=', False), ('concept', '!=', 'pago')]}"/>
+                            <field name="pay_debit_credit" readonly="1"
+                                      attrs="{'invisible': [('has_payment', '=', False), ('concept', '!=', 'pago')]}"/>
+                            <field name="pay_merchant" readonly="1"
+                                      attrs="{'invisible': [('has_payment', '=', False), ('concept', '!=', 'pago')]}"/>
+                            <field name="pay_sn" readonly="1"
+                                      attrs="{'invisible': [('has_payment', '=', False), ('concept', '!=', 'pago')]}"/>
+                            <field name="pay_tvp" readonly="1"
+                                      attrs="{'invisible': [('has_payment', '=', False), ('concept', '!=', 'pago')]}"/>
+                        </group>
+                    </group>
+                    <group string="For the draft">
+                        <field name="vendor_match_ids" invisible="1"/>
+                        <field name="vendor_has_matches" invisible="1"/>
+                        <field name="vendor_default_name" invisible="1"/>
+                        <field name="vendor_id"
+                               options="{'no_create': False, 'no_create_edit': False, 'no_quick_create': True}"
+                               context="{'bill_ticket_id': id, 'bill_match_ids': vendor_match_ids, 'search_default_bill_ticket_matches': vendor_has_matches, 'tree_view_ref': 'pns_bills.view_partner_tree_bill_ticket', 'default_name': vendor_default_name, 'default_vat': issuer_vat, 'default_company_type': 'company', 'default_supplier_rank': 1}"/>
+                        <field name="billed_at"/>
+                        <field name="move_id"/>
+                    </group>
+                    <notebook>
+                        <page string="Ticket" name="scan_reading">
+                            <field name="scan_reading" nolabel="1" readonly="1"/>
+                        </page>
+                        <page string="Slip" name="slip_reading"
+                              attrs="{'invisible': [('slip_reading', '=', False)]}">
+                            <field name="slip_reading" nolabel="1" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bill_ticket_search" model="ir.ui.view">
+        <field name="name">bill.ticket.search</field>
+        <field name="model">bill.ticket</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="concept"/>
+                <field name="vendor_id"/>
+                <field name="issuer_name"/>
+                <field name="issuer_vat"/>
+                <field name="company_vat"/>
+                <field name="sender_id"/>
+                <field name="spender_id"/>
+                <field name="move_id"/>
+                <filter name="filter_not_billed" string="Not billed"
+                        domain="[('is_billed', '=', False)]"/>
+                <filter name="filter_billed" string="Billed"
+                        domain="[('is_billed', '=', True)]"/>
+                <separator/>
+                <filter name="group_sent_at" string="Sent at" context="{'group_by': 'sent_at'}"/>
+                <filter name="group_sender" string="Sent by" context="{'group_by': 'sender_id'}"/>
+                <filter name="group_spender" string="Spent by" context="{'group_by': 'spender_id'}"/>
+                <filter name="group_concept" string="Concept" context="{'group_by': 'concept'}"/>
+                <filter name="group_vat" string="Establishment VAT" context="{'group_by': 'issuer_vat'}"/>
+                <filter name="group_company_vat" string="Our VAT" context="{'group_by': 'company_vat'}"/>
+                <filter name="group_untaxed" string="Untaxed" context="{'group_by': 'amount_untaxed'}"/>
+                <filter name="group_tax" string="VAT" context="{'group_by': 'amount_tax'}"/>
+                <filter name="group_total" string="Total" context="{'group_by': 'amount_total'}"/>
+                <filter name="group_billed_at" string="Billed at" context="{'group_by': 'billed_at'}"/>
+                <filter name="group_move" string="Bill" context="{'group_by': 'move_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_bill_ticket_bill" model="ir.ui.view">
+        <field name="name">bill.ticket.bill.form</field>
+        <field name="model">bill.ticket.bill</field>
+        <field name="arch" type="xml">
+            <form class="bill_ticket_bill">
+                <field name="ticket_ids" invisible="1"/>
+                <field name="code_prefix" invisible="1"/>
+                <group>
+                    <field name="account_id"
+                           domain="[('code', '=like', code_prefix)]"
+                           context="{'bill_account_words': 1}"
+                           placeholder="Code or words of the name"
+                           options="{'no_create': True, 'no_open': True}"/>
+                </group>
+                <field name="bill_ref" invisible="1"/>
+                <group string="Recent">
+                    <field name="recent_pick" widget="radio" nolabel="1" colspan="2"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Create bill" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bill_ticket_vendor" model="ir.ui.view">
+        <field name="name">bill.ticket.vendor.form</field>
+        <field name="model">bill.ticket.vendor</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="ticket_id" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="vat"/>
+                        <field name="name"/>
+                        <field name="phone"/>
+                        <field name="email"/>
+                    </group>
+                    <group>
+                        <field name="street"/>
+                        <field name="zip"/>
+                        <field name="city"/>
+                        <field name="state_id" options="{'no_create': True, 'no_open': True}"
+                               domain="[('country_id', '=', country_id)]"/>
+                        <field name="country_id" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Create vendor" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bill_ticket_spender" model="ir.ui.view">
+        <field name="name">bill.ticket.spender.form</field>
+        <field name="model">bill.ticket.spender</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="ticket_ids" invisible="1"/>
+                <group>
+                    <field name="spender_id" required="1"
+                           domain="[('share', '=', False)]"
+                           options="{'no_create': True, 'no_open': True}"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Set who paid" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bill_ticket" model="ir.actions.act_window">
+        <field name="name">Billable</field>
+        <field name="res_model">bill.ticket</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_bill_ticket_tree"/>
+    </record>
+    <record id="action_bill_ticket_view_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_bill_ticket_tree"/>
+        <field name="act_window_id" ref="action_bill_ticket"/>
+    </record>
+    <record id="action_bill_ticket_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_bill_ticket_form"/>
+        <field name="act_window_id" ref="action_bill_ticket"/>
+    </record>
+
+    <!-- A record, not a menuitem: an update keeps a menuitem's old name and groups. -->
+    <record id="menu_bill_ticket" model="ir.ui.menu">
+        <field name="name">Billable</field>
+        <field name="parent_id" ref="account.menu_finance_payables"/>
+        <field name="action" ref="action_bill_ticket"/>
+        <field name="sequence">999</field>
+        <field name="groups_id" eval="[(5, 0, 0)]"/>
+    </record>
+
+    <record id="view_account_invoice_filter_tickets" model="ir.ui.view">
+        <field name="name">account.move.bill.ticket.filter</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="bill_from_ticket" string="From tickets"
+                        domain="[('bill_from_ticket', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_bill_ticket_reread_form" model="ir.ui.view">
+        <field name="name">bill.ticket.reread.form</field>
+        <field name="model">bill.ticket.reread</field>
+        <field name="arch" type="xml">
+            <form string="Read again">
+                <field name="state" invisible="1"/>
+                <field name="total" invisible="1"/>
+                <field name="made" invisible="1"/>
+                <field name="pending" widget="secretary_pdf_progress" nolabel="1"
+                       attrs="{'invisible': [('state', '=', 'done')]}"/>
+                <field name="result" invisible="1"/>
+                <field name="result_html" nolabel="1" readonly="1"/>
+                <footer>
+                    <button name="action_close" string="Close" type="object" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_bill_ticket_link_form" model="ir.ui.view">
+        <field name="name">bill.ticket.link.form</field>
+        <field name="model">bill.ticket.link</field>
+        <field name="arch" type="xml">
+            <form string="Linked payments">
+                <field name="result_html" nolabel="1" readonly="1"/>
+                <footer>
+                    <button name="action_close" string="Close" type="object" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_server_reread" model="ir.actions.server">
+        <field name="name">Read again</field>
+        <field name="sequence">22</field>
+        <field name="model_id" ref="model_bill_ticket"/>
+        <field name="binding_model_id" ref="model_bill_ticket"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_reread()</field>
+    </record>
+    <record id="action_server_set_spender" model="ir.actions.server">
+        <field name="name">Set who paid</field>
+        <field name="sequence">21</field>
+        <field name="model_id" ref="model_bill_ticket"/>
+        <field name="binding_model_id" ref="model_bill_ticket"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_set_spender()</field>
+    </record>
+    <record id="action_server_merge" model="ir.actions.server">
+        <field name="name">Merge documents</field>
+        <field name="sequence">20</field>
+        <field name="model_id" ref="model_bill_ticket"/>
+        <field name="binding_model_id" ref="model_bill_ticket"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_merge()</field>
+    </record>
+    <record id="view_bill_ticket_tools_form" model="ir.ui.view">
+        <field name="name">bill.ticket.tools.form</field>
+        <field name="model">bill.ticket.tools</field>
+        <field name="arch" type="xml">
+            <form string="Billable tools">
+                <group>
+                    <div class="alert alert-info mb-0" role="alert">
+                        <p class="mb-0">Create from PDF or picture: an invoice or ticket that arrived as a PDF or a photo becomes a billable, read the same way as a phone photo. A PDF with text is read from its text; a scanned one or a photo, from its pictures. Each file is one billable and goes with it.</p>
+                    </div>
+                </group>
+                <field name="state" invisible="1"/>
+                <field name="total" invisible="1"/>
+                <field name="made" invisible="1"/>
+                <field name="pending" widget="secretary_pdf_progress" nolabel="1"
+                       attrs="{'invisible': [('state', '=', 'draft')]}"/>
+                <group>
+                    <field name="pdf_ids" widget="secretary_file_drop" attrs="{'readonly': [('state', '=', 'running')]}"/>
+                    <field name="result" attrs="{'invisible': [('result', '=', False)]}"/>
+                    <field name="created_ids" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_create_from_pdf" string="Create from PDF or picture" type="object" class="btn-primary" icon="fa-files-o"
+                            attrs="{'invisible': [('state', '=', 'running')]}"/>                    <button name="action_show_created" string="Show created" type="object" class="btn-secondary"
+                            attrs="{'invisible': [('created_ids', '=', [])]}"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_bill_ticket_tools" model="ir.actions.act_window">
+        <field name="name">Billable tools</field>
+        <field name="res_model">bill.ticket.tools</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_bill_ticket_tools_form"/>
+        <field name="target">new</field>
+    </record>
+    <record id="action_server_link_pays" model="ir.actions.server">
+        <field name="name">Link payments</field>
+        <field name="sequence">23</field>
+        <field name="model_id" ref="model_bill_ticket"/>
+        <field name="binding_model_id" ref="model_bill_ticket"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_link_pays()</field>
+    </record>
+    <record id="action_server_unlink_pays" model="ir.actions.server">
+        <field name="name">Unlink payments</field>
+        <field name="sequence">24</field>
+        <field name="model_id" ref="model_bill_ticket"/>
+        <field name="binding_model_id" ref="model_bill_ticket"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_unlink_pays()</field>
+    </record>
+    <record id="view_partner_tree_bill_ticket" model="ir.ui.view">
+        <field name="name">res.partner.tree.bill.ticket</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="display_name"/>
+                <field name="vat"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <button name="action_correct_vendor_name" type="object"
+                        icon="fa-pencil" string="Correct the name"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_res_partner_search_bill_ticket" model="ir.ui.view">
+        <field name="name">res.partner.search.bill.ticket</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="bill_ticket_matches" string="From this ticket"
+                        domain="[('id', 'in', context.get('bill_match_ids', []))]"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_partner_form_bill_ticket" model="ir.ui.view">
+        <field name="name">res.partner.form.bill.ticket</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="bill_for_ticket" invisible="1"/>
+                <button name="action_use_on_ticket" type="object"
+                        class="oe_stat_button" icon="fa-check"
+                        attrs="{'invisible': [('bill_for_ticket', '=', False)]}"
+                        string="Use for this ticket"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

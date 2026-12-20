@@ -2,6 +2,14 @@
 
 What changes for people who use this module, one section per published version, newest first. The heading is the git tag.
 
+## owl1-1.1.21_owl2-1.1.21_owl3-1.1.21 (2026-12-21)
+
+- The billable's fields are named what their labels say: `kind` (Kind) and `subkind` (Subkind), so the AI that reads the model finds them by either. The update moves every billable's old concept into `kind`; nothing is lost.
+
+## owl1-1.1.20_owl2-1.1.20_owl3-1.1.20 (2026-12-20)
+
+- In Odoo the billable's Concept is now called Kind, as on the phone, so it reads Kind and Subtype everywhere.
+
 ## owl1-1.1.19_owl2-1.1.19_owl3-1.1.19 (2026-12-20)
 
 - Each billable now carries a Subtype: the photo reader names what was bought within the concept — for a fuel receipt, diesel or petrol — when the paper makes it plain, and leaves it empty when it does not.

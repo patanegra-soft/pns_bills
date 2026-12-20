@@ -201,6 +201,8 @@ msgstr "Emisor"
 #. module: pns_bills
 #. odoo-python
 #: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__kind
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
 msgid "Kind"
 msgstr "Tipo"
 
@@ -564,26 +566,20 @@ msgid "Billed at"
 msgstr "Facturado el"
 
 #. module: pns_bills
-#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__concept
-#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
-msgid "Concept"
-msgstr "Concepto"
-
-#. module: pns_bills
 #. odoo-python
 #: code:addons/pns_bills/models/bill_ticket.py:0
 #: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__subkind
 #: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
-msgid "Subtype"
+msgid "Subkind"
 msgstr "Subtipo"
 
 #. module: pns_bills
 #: model:ir.model.fields,help:pns_bills.field_bill_ticket__subkind
 msgid ""
-"What was bought within the concept, when the ticket makes it plain (for "
+"What was bought within the kind, when the ticket makes it plain (for "
 "fuel: diesel or petrol). Empty when it does not."
 msgstr ""
-"Qué se compró dentro del concepto, cuando el ticket lo deja claro (en "
+"Qué se compró dentro del tipo, cuando el ticket lo deja claro (en "
 "combustible: gasóleo o gasolina). Vacío cuando no."
 
 #. module: pns_bills

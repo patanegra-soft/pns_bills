@@ -2,6 +2,14 @@
 
 Qué cambia para quien usa este módulo, una sección por versión publicada, la más reciente primero. El encabezado es la etiqueta de git. Traducción de `CHANGELOG.md`; si difieren, manda el inglés.
 
+## owl1-1.1.21_owl2-1.1.21_owl3-1.1.21 (2026-12-21)
+
+- Los campos del facturable se llaman como dicen sus etiquetas: `kind` (Tipo) y `subkind` (Subtipo), así la IA que lee el modelo los encuentra por cualquiera de los dos. La actualización pasa el antiguo concepto de cada facturable a `kind`; no se pierde nada.
+
+## owl1-1.1.20_owl2-1.1.20_owl3-1.1.20 (2026-12-20)
+
+- En Odoo el Concepto del facturable se llama ahora Tipo, como en el teléfono, y así se lee Tipo y Subtipo en todas partes.
+
 ## owl1-1.1.19_owl2-1.1.19_owl3-1.1.19 (2026-12-20)
 
 - Cada facturable lleva ahora un Subtipo: el lector de la foto nombra lo que se compró dentro del concepto —en un ticket de combustible, gasóleo o gasolina— cuando el papel lo deja claro, y lo deja vacío cuando no.

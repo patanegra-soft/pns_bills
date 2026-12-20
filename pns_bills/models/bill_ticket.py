@@ -40,7 +40,7 @@ _SELLER_NONE = "None of these fields is the establishment's tax id."
 _CHOICE_CAP = CHOICE_CARDINALITY - 1
 # What the paper puts on a billable. Someone may correct each of them by hand.
 _PAPER = (
-    'concept', 'subkind', 'issuer_name', 'ticket_number', 'ticket_date', 'ticket_time', 'voice_note',
+    'kind', 'subkind', 'issuer_name', 'ticket_number', 'ticket_date', 'ticket_time', 'voice_note',
     'issuer_vat', 'company_vat', 'amount_untaxed', 'amount_tax', 'amount_total',
 )
 # What moves the ticket's row in Scans: its reading, its files, its bill.
@@ -333,7 +333,7 @@ def _share_fields(ticket):
     if not isinstance(stored, dict):
         stored = {}
     fields = stored.get('fields') if isinstance(stored.get('fields'), dict) else {}
-    kind = stored.get('kind') or ticket.concept or ''
+    kind = stored.get('kind') or ticket.kind or ''
     return kind, fields
 
 
@@ -449,6 +449,28 @@ class BillTicket(models.Model):
     _secretary_capture_context = SCAN_CONTEXT_CODE
     _secretary_capture_sequence = 10
 
+    def _auto_init(self):
+        """The column ``concept`` is now ``kind``: its values move before the ORM adds it.
+
+        Here and not in ``migrations/``: Odoo 14 does not run those.
+        """
+        cr = self.env.cr
+        cr.execute(
+            "SELECT column_name FROM information_schema.columns "
+            "WHERE table_name = %s AND column_name IN ('concept', 'kind')",
+            (self._table,),
+        )
+        found = {row[0] for row in cr.fetchall()}
+        if found == {'concept'}:
+            cr.execute('ALTER TABLE "%s" RENAME COLUMN concept TO kind' % self._table)
+        elif found == {'concept', 'kind'}:
+            cr.execute(
+                'UPDATE "%s" SET kind = concept '
+                "WHERE (kind IS NULL OR kind = '') AND concept IS NOT NULL" % self._table
+            )
+            cr.execute('ALTER TABLE "%s" DROP COLUMN concept' % self._table)
+        return super()._auto_init()
+
     # ── Capture kind: the ticket pile ────────────────────────────────────
 
     @api.model
@@ -462,7 +484,7 @@ class BillTicket(models.Model):
             'label': _('Tickets'),
             'kind': _('Kind'),
             'columns': [
-                {'key': 'subkind', 'label': _('Subtype')},
+                {'key': 'subkind', 'label': _('Subkind')},
                 {'key': 'fecha', 'label': _('Date')},
                 {'key': 'hora', 'label': _('Time')},
                 {'key': 'emisor', 'label': _('Issuer')},
@@ -497,19 +519,19 @@ class BillTicket(models.Model):
 
     @api.model
     def _subkinds_in_use(self):
-        """``{concept: [subkind, …]}`` as the latest tickets write them.
+        """``{kind: [subkind, …]}`` as the latest tickets write them.
 
         A subkind can be typed by hand and lands in the reader's text, so
-        only short one-line names go, and a few per concept.
+        only short one-line names go, and a few per kind.
         """
         used = {}
         rows = self.sudo().search_read(
-            [('subkind', '!=', False), ('concept', '!=', False)],
-            ['concept', 'subkind'], order='id desc', limit=2000,
+            [('subkind', '!=', False), ('kind', '!=', False)],
+            ['kind', 'subkind'], order='id desc', limit=2000,
         )
         for row in rows:
             name = ' '.join(row['subkind'].split())
-            kind = ' '.join(row['concept'].split())
+            kind = ' '.join(row['kind'].split())
             if not name or len(name) > 40 or len(kind) > 40:
                 continue
             names = used.setdefault(kind, [])
@@ -650,7 +672,7 @@ class BillTicket(models.Model):
             blocks.append({'title': kind})
         used = {'lineas', 'subkind'}
         if fields.get('subkind'):
-            blocks.append({'label': _('Subtype'), 'text': _face_text(fields['subkind'])})
+            blocks.append({'label': _('Subkind'), 'text': _face_text(fields['subkind'])})
         blocks.append({'place': _('Location')})
         if fields.get('nota'):
             used.add('nota')
@@ -993,10 +1015,10 @@ class BillTicket(models.Model):
         'res.users', string='Spent by', required=True,
         help='Who paid. Starts as the person who sent the file.',
     )
-    concept = fields.Char(string='Concept')
+    kind = fields.Char(string='Kind')
     subkind = fields.Char(
-        string='Subtype',
-        help='What was bought within the concept, when the ticket makes it plain '
+        string='Subkind',
+        help='What was bought within the kind, when the ticket makes it plain '
              '(for fuel: diesel or petrol). Empty when it does not.',
     )
     issuer_name = fields.Char(string='Name on the ticket')
@@ -1512,7 +1534,7 @@ class BillTicket(models.Model):
         note = str(fields_.get('nota') or '').strip()
         text = _plain(body)
         vals = {
-            'concept': body['kind'] or False,
+            'kind': body['kind'] or False,
             'subkind': str(fields_.get('subkind') or '').strip()[:64] or False,
             'issuer_name': body['emisor'] or False,
             'ticket_number': str(fields_.get('numero') or '').strip() or False,
@@ -1738,7 +1760,7 @@ class BillTicket(models.Model):
             pass
 
         doc = Doc()
-        doc.concept = 'pago'
+        doc.kind = 'pago'
         doc.document_json = json.dumps(
             {'kind': 'pago', 'fields': facts}, ensure_ascii=False,
         )
@@ -1901,7 +1923,7 @@ class BillTicket(models.Model):
             bit for bit in ((self.ticket_date or '').strip(), (self.ticket_time or '').strip()) if bit
         )
         place = ' · '.join(
-            bit for bit in (when, (self.issuer_name or '').strip(), (self.concept or '').strip()) if bit
+            bit for bit in (when, (self.issuer_name or '').strip(), (self.kind or '').strip()) if bit
         )
         return head, place
 
@@ -2161,7 +2183,7 @@ class BillTicket(models.Model):
             pass
 
         doc = Doc()
-        doc.concept = 'pago'
+        doc.kind = 'pago'
         doc.document_json = json.dumps(
             {'kind': 'pago', 'fields': facts}, ensure_ascii=False,
         )
@@ -2361,7 +2383,7 @@ class BillTicket(models.Model):
     def _label(self):
         self.ensure_one()
         return ' '.join(
-            bit for bit in (self.concept, self.issuer_vat, str(self.id)) if bit
+            bit for bit in (self.kind, self.issuer_vat, str(self.id)) if bit
         )
 
     def _open_moves(self, moves):
@@ -2441,7 +2463,7 @@ class BillTicket(models.Model):
         except (ValueError, TypeError):
             body = {}
         bits = [
-            self.concept or '',
+            self.kind or '',
             str(body.get('fecha') or ''),
             str(body.get('hora') or ''),
             ('%.2f' % self.amount_total) if self.amount_total else '',
@@ -2588,7 +2610,7 @@ class BillTicket(models.Model):
         for kind, facts in readings[1:]:
             rec = self._born_sheet(kind, facts, image, None)
             if rec:
-                born.append('%s %s' % (rec.concept or kind, rec.id))
+                born.append('%s %s' % (rec.kind or kind, rec.id))
         extra = ''
         if born:
             extra = _('Another sheet was stored: %s.') % ', '.join(born)
@@ -2672,7 +2694,7 @@ class BillTicket(models.Model):
                 facts = {}
             rec = self._born_sheet(child.kind, facts, child.image or root.image, child)
             if rec:
-                labels.append('%s %s' % (rec.concept or child.kind, rec.id))
+                labels.append('%s %s' % (rec.kind or child.kind, rec.id))
         if not labels:
             return ''
         return _('Another sheet was stored: %s.') % ', '.join(labels)
@@ -2828,7 +2850,7 @@ class BillTicket(models.Model):
         """What Odoo treats as the vendor's invoice number.
 
         The number printed on the ticket is that number. Without one, the
-        concept and the scan number keep two tickets from the same vendor
+        kind and the scan number keep two tickets from the same vendor
         on the same day apart.
         """
         self.ensure_one()
@@ -2836,7 +2858,7 @@ class BillTicket(models.Model):
         if printed:
             return printed
         number = str(self.scan_no or self.id or '')
-        bits = [bit for bit in (self.concept or '', number) if bit]
+        bits = [bit for bit in (self.kind or '', number) if bit]
         return ' '.join(bits) or False
 
     def _shrink_billed_photos(self):
@@ -3147,11 +3169,11 @@ class BillTicket(models.Model):
     def _marked_kind(self, rec, line):
         """What this marked row is.
 
-        The list column is the facturable's concept. The pile photo can
+        The list column is the facturable's kind. The pile photo can
         be gone, or its kind can be empty. Either word pago is the slip.
         """
         pile = ((line.kind if line else '') or '').strip().lower()
-        label = (rec.concept or '').strip().lower()
+        label = (rec.kind or '').strip().lower()
         if pile == 'pago' or label == 'pago':
             return 'pago'
         return pile or label
@@ -3630,7 +3652,7 @@ class BillTicketReread(models.TransientModel):
         if not rec:
             self.write({'state': 'done', 'pending': 0})
             return False
-        old = (rec.concept or '').strip()
+        old = (rec.kind or '').strip()
         line = ''
         extra = ''
         try:
@@ -3650,7 +3672,7 @@ class BillTicketReread(models.TransientModel):
         }
         if not line:
             vals['made'] = self.made + 1
-            new = (rec.concept or '').strip()
+            new = (rec.kind or '').strip()
             if old and new and old != new:
                 note = _('%s %s is now %s.') % (old, rec.id, new)
             if extra:

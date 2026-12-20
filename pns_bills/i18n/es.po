@@ -487,6 +487,22 @@ msgid "Concept"
 msgstr "Concepto"
 
 #. module: pns_bills
+#: code:addons/pns_bills/models/bill_ticket.py:0
+#: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__subkind
+#: model_terms:ir.ui.view,arch_db:pns_bills.view_bill_ticket_search
+msgid "Subtype"
+msgstr "Subtipo"
+
+#. module: pns_bills
+#: model:ir.model.fields,help:pns_bills.field_bill_ticket__subkind
+msgid ""
+"What was bought within the concept, when the ticket makes it plain (for "
+"fuel: diesel or petrol). Empty when it does not."
+msgstr ""
+"Qué se compró dentro del concepto, cuando el ticket lo deja claro (en "
+"combustible: gasóleo o gasolina). Vacío cuando no."
+
+#. module: pns_bills
 #: model:ir.model.fields,field_description:pns_bills.field_bill_ticket__has_payment
 msgid "Payment slip"
 msgstr "Recibo de pago"

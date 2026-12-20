@@ -4,7 +4,7 @@
         <code>bill_ticket_reading</code>
         <tipo>domain</tipo>
         <description>Ticket photo reader — what accounting needs from a receipt, invoice or card slip</description>
-        <version>1.0</version>
+        <version>1.1</version>
         <agent_codes>none</agent_codes>
     </metadata>
 
@@ -90,6 +90,13 @@ Document:
   do not write 19 or 20 in front of it. If the paper prints no year, fecha
   has no year. Do not write a year that is not on the paper.
 - hora
+- subkind: what was bought within the kind, in one or two words, when
+  the lines or the issuer make it plain. For fuel, the fuel pumped (diesel
+  or petrol); for material, the trade (hardware, plumbing). Write it in the
+  subkind language named at the end. When a subkind listed at the end for
+  that kind fits, write it exactly as listed. Leave it out when the paper
+  does not make it plain, when it mixes several, and on a card slip. It is
+  never worked out from the time or the price.
 
 Amounts:
 - base, iva, total

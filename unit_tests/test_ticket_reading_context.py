@@ -69,4 +69,23 @@ def test_no_context_no_reading():
     assert 'def _scan_message' not in _CTRL
     message = _TICKET.split('    def _capture_message(')[1].split('\n    def ')[0]
     assert "('code', '=', SCAN_CONTEXT_CODE), ('active', '=', True)" in message
-    assert "return scan_instruction(ctx.content or '')" in message
+    assert "scan_instruction(\n            ctx.content or ''," in message
+
+
+def test_the_subkind_comes_from_the_paper_and_the_tickets():
+    """No list of subkinds in the module: the reader names one, the tickets keep it."""
+    assert '- subkind:' in _PACK
+    assert 'write it exactly as listed' in _PACK
+    assert 'never worked out from the time or the price' in _PACK
+    text = scan_instruction(
+        _PACK, {'combustible': ['diesel', 'petrol'], 'material': []}, 'English',
+    )
+    assert 'Kinds: %s.' % ', '.join(TICKET_KINDS) in text
+    assert text.endswith(
+        'Subkinds in use: combustible: diesel, petrol.\n\nSubkind language: English.'
+    )
+    assert 'material:' not in text
+
+
+def test_without_subkinds_the_instruction_ends_on_the_kinds():
+    assert scan_instruction(_PACK, {}, '').endswith('Kinds: %s.' % ', '.join(TICKET_KINDS))

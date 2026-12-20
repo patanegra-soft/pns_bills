@@ -12,6 +12,7 @@
                 <field name="sender_id" readonly="1" optional="show"/>
                 <field name="spender_id" optional="show"/>
                 <field name="concept" readonly="1" optional="show"/>
+                <field name="subkind" readonly="1" optional="show"/>
                 <field name="issuer_name" readonly="1" optional="show"/>
                 <field name="vendor_id" optional="show"/>
                 <field name="ticket_number" readonly="1" optional="hide"/>
@@ -66,6 +67,7 @@
                             <field name="issuer_vat"/>
                             <field name="company_vat"/>
                             <field name="concept"/>
+                            <field name="subkind"/>
                             <field name="voice_note"/>
                             <field name="has_payment"/>
                             <field name="pay_note"
@@ -127,6 +129,7 @@
         <field name="arch" type="xml">
             <search>
                 <field name="concept"/>
+                <field name="subkind"/>
                 <field name="vendor_id"/>
                 <field name="issuer_name"/>
                 <field name="issuer_vat"/>
@@ -143,6 +146,7 @@
                 <filter name="group_sender" string="Sent by" context="{'group_by': 'sender_id'}"/>
                 <filter name="group_spender" string="Spent by" context="{'group_by': 'spender_id'}"/>
                 <filter name="group_concept" string="Concept" context="{'group_by': 'concept'}"/>
+                <filter name="group_subkind" string="Subtype" context="{'group_by': 'subkind'}"/>
                 <filter name="group_vat" string="Establishment VAT" context="{'group_by': 'issuer_vat'}"/>
                 <filter name="group_company_vat" string="Our VAT" context="{'group_by': 'company_vat'}"/>
                 <filter name="group_untaxed" string="Untaxed" context="{'group_by': 'amount_untaxed'}"/>

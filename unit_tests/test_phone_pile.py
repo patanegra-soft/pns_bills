@@ -108,6 +108,16 @@ def test_a_ticket_card_is_the_cleaned_object():
     assert 'Debit or credit' not in face
 
 
+def test_the_phone_shows_the_subkind_beside_the_kind():
+    """A column right after the kind, and a labelled row on the opened ticket."""
+    card = _body(_TICKET, '_capture_card')
+    assert card.index("'key': 'subkind'") < card.index("'key': 'fecha'")
+    assert "'subkind': _face_text(fields.get('subkind'))" in _body(_TICKET, '_capture_row')
+    face = _body(_TICKET, '_phone_face')
+    assert "used = {'lineas', 'subkind'}" in face
+    assert "{'label': _('Subtype'), 'text': _face_text(fields['subkind'])}" in face
+
+
 def test_a_hand_edit_is_not_a_second_lock():
     move = (_COMMON / 'models' / 'account_move.py').read_text(encoding='utf-8')
     assert 'secretary_push' not in move

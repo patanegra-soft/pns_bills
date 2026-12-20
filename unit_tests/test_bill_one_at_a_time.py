@@ -48,7 +48,7 @@ def test_create_bill_takes_exactly_one_ticket():
     assert "('amount', '=', rate)" not in tax
     ref = _TICKET.split('def _bill_ref')[1].split('def _make_bill')[0]
     assert ref.index('self.ticket_number') < ref.index('scan_no')
-    assert "concept or self[0].issuer_vat" not in ref
+    assert "kind or self[0].issuer_vat" not in ref
     vals = _TICKET.split('def _document_vals')[1].split('\n    def ')[0]
     assert "fields_.get('numero')" in vals
     again = _TICKET.split('def action_reread')[1].split('def action_create_bill')[0]
@@ -76,7 +76,7 @@ def test_create_bill_takes_exactly_one_ticket():
     dropped_links = _TICKET.split('def _drop_pay_links')[1].split('\n    def ')[0]
     assert "'pay_held': True" in dropped_links
     assert "'pay_held': False" not in dropped_links
-    assert "self.concept !=" not in photo
+    assert "self.kind !=" not in photo
     scan = _TICKET.split('def _scan_line')[1].split('def _publish')[0]
     assert 'Line.sudo().browse(self.source_line_id)' in scan
     published = _TICKET.split('def _publish')[1].split('def _attach_slip')[0]
@@ -270,3 +270,14 @@ def test_create_bill_waits_until_the_form_is_saved():
         _ROOT / 'common' / 'static' / 'src' / 'css' / 'bill_ticket.css'
     ).read_text(encoding='utf-8')
     assert '.o_form_editable .bill_create_bill' in css
+
+
+def test_kind_and_subkind_are_called_what_their_labels_say():
+    """The AI reads the model by itself: a field's name and its label tell the same thing."""
+    assert "kind = fields.Char(string='Kind')" in _TICKET
+    assert "string='Subkind'" in _TICKET
+    moved = _TICKET.split('def _auto_init')[1].split('\n    def ')[0]
+    assert 'concept' not in _TICKET.replace(moved, '')
+    assert 'concept' not in _VIEWS
+    assert 'RENAME COLUMN concept TO kind' in moved
+    assert moved.index('RENAME COLUMN') < moved.index('super()._auto_init()')

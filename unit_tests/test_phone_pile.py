@@ -115,7 +115,7 @@ def test_the_phone_shows_the_subkind_beside_the_kind():
     assert "'subkind': _face_text(fields.get('subkind'))" in _body(_TICKET, '_capture_row')
     face = _body(_TICKET, '_phone_face')
     assert "used = {'lineas', 'subkind'}" in face
-    assert "{'label': _('Subtype'), 'text': _face_text(fields['subkind'])}" in face
+    assert "{'label': _('Subkind'), 'text': _face_text(fields['subkind'])}" in face
 
 
 def test_a_hand_edit_is_not_a_second_lock():

@@ -40,7 +40,7 @@ _SELLER_NONE = "None of these fields is the establishment's tax id."
 _CHOICE_CAP = CHOICE_CARDINALITY - 1
 # What the paper puts on a billable. Someone may correct each of them by hand.
 _PAPER = (
-    'concept', 'issuer_name', 'ticket_number', 'ticket_date', 'ticket_time', 'voice_note',
+    'concept', 'subkind', 'issuer_name', 'ticket_number', 'ticket_date', 'ticket_time', 'voice_note',
     'issuer_vat', 'company_vat', 'amount_untaxed', 'amount_tax', 'amount_total',
 )
 # What moves the ticket's row in Scans: its reading, its files, its bill.
@@ -462,6 +462,7 @@ class BillTicket(models.Model):
             'label': _('Tickets'),
             'kind': _('Kind'),
             'columns': [
+                {'key': 'subkind', 'label': _('Subtype')},
                 {'key': 'fecha', 'label': _('Date')},
                 {'key': 'hora', 'label': _('Time')},
                 {'key': 'emisor', 'label': _('Issuer')},
@@ -490,7 +491,38 @@ class BillTicket(models.Model):
         ctx = self.env['ai.context'].sudo().search([
             ('code', '=', SCAN_CONTEXT_CODE), ('active', '=', True),
         ], limit=1)
-        return scan_instruction(ctx.content or '')
+        return scan_instruction(
+            ctx.content or '', self._subkinds_in_use(), self._subkind_language(),
+        )
+
+    @api.model
+    def _subkinds_in_use(self):
+        """``{concept: [subkind, …]}`` as the latest tickets write them.
+
+        A subkind can be typed by hand and lands in the reader's text, so
+        only short one-line names go, and a few per concept.
+        """
+        used = {}
+        rows = self.sudo().search_read(
+            [('subkind', '!=', False), ('concept', '!=', False)],
+            ['concept', 'subkind'], order='id desc', limit=2000,
+        )
+        for row in rows:
+            name = ' '.join(row['subkind'].split())
+            kind = ' '.join(row['concept'].split())
+            if not name or len(name) > 40 or len(kind) > 40:
+                continue
+            names = used.setdefault(kind, [])
+            if name not in names and len(names) < 12:
+                names.append(name)
+        return used
+
+    @api.model
+    def _subkind_language(self):
+        """The company's language, by name: the books are the company's."""
+        code = self.env.company.partner_id.lang or self.env.user.lang or ''
+        lang = self.env['res.lang'].sudo().search([('code', '=', code)], limit=1) if code else None
+        return lang.name if lang else code
 
     @api.model
     def _capture_save(self, line, content):
@@ -558,6 +590,7 @@ class BillTicket(models.Model):
             'link_away': self._pair_away(line),
             'drag': line.kind == 'pago',
             'cells': {
+                'subkind': _face_text(fields.get('subkind')),
                 'fecha': _face_text(fields.get('fecha')),
                 'hora': _face_text(fields.get('hora')),
                 'emisor': _face_text(who),
@@ -615,8 +648,10 @@ class BillTicket(models.Model):
         blocks = []
         if kind:
             blocks.append({'title': kind})
+        used = {'lineas', 'subkind'}
+        if fields.get('subkind'):
+            blocks.append({'label': _('Subtype'), 'text': _face_text(fields['subkind'])})
         blocks.append({'place': _('Location')})
-        used = {'lineas'}
         if fields.get('nota'):
             used.add('nota')
             blocks.append({'label': _('Note'), 'text': _face_text(fields['nota'])})
@@ -959,6 +994,11 @@ class BillTicket(models.Model):
         help='Who paid. Starts as the person who sent the file.',
     )
     concept = fields.Char(string='Concept')
+    subkind = fields.Char(
+        string='Subtype',
+        help='What was bought within the concept, when the ticket makes it plain '
+             '(for fuel: diesel or petrol). Empty when it does not.',
+    )
     issuer_name = fields.Char(string='Name on the ticket')
     vendor_match_ids = fields.Many2many(
         'res.partner',
@@ -1473,6 +1513,7 @@ class BillTicket(models.Model):
         text = _plain(body)
         vals = {
             'concept': body['kind'] or False,
+            'subkind': str(fields_.get('subkind') or '').strip()[:64] or False,
             'issuer_name': body['emisor'] or False,
             'ticket_number': str(fields_.get('numero') or '').strip() or False,
             'ticket_date': fields_.get('fecha') or False,

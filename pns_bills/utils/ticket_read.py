@@ -29,8 +29,13 @@ _LABELED = re.compile(r'([A-Za-z][\w]*)\s*:')
 SCAN_CONTEXT_CODE = 'bill_ticket_reading'
 
 
-def scan_instruction(content):
+def scan_instruction(content, subkinds=None, language=''):
     """The reader's instruction: the context body, then the kinds the code files by.
+
+    ``subkinds`` is what the tickets already say, ``{kind: [subkind, …]}``:
+    the reader repeats one when it fits, so one thing keeps one spelling.
+    ``language`` is the language the reader writes a subkind in. There is
+    no list of subkinds in this module; the reader names them from the paper.
 
     Empty when there is no body. The reader does not run on a text this
     module made up.
@@ -38,7 +43,16 @@ def scan_instruction(content):
     body = context_body(content)
     if not body:
         return ''
-    return '%s\n\nKinds: %s.' % (body, ', '.join(TICKET_KINDS))
+    parts = [body, 'Kinds: %s.' % ', '.join(TICKET_KINDS)]
+    used = '; '.join(
+        '%s: %s' % (kind, ', '.join(names))
+        for kind, names in sorted((subkinds or {}).items()) if names
+    )
+    if used:
+        parts.append('Subkinds in use: %s.' % used)
+    if language:
+        parts.append('Subkind language: %s.' % language)
+    return '\n\n'.join(parts)
 
 
 def _plain_token(raw):

@@ -2,6 +2,10 @@
 
 Qué cambia para quien usa este módulo, una sección por versión publicada, la más reciente primero. El encabezado es la etiqueta de git. Traducción de `CHANGELOG.md`; si difieren, manda el inglés.
 
+## owl1-1.1.22_owl2-1.1.22_owl3-1.1.22 (2026-12-21)
+
+- Escaneos tiene una pestaña Facturables junto a la lista de todos los escaneos, con las columnas propias de los facturables (tipo, subtipo, emisor, importes) para filtrar y agrupar. Solo la ve quien puede leer facturables.
+
 ## owl1-1.1.21_owl2-1.1.21_owl3-1.1.21 (2026-12-21)
 
 - Los campos del facturable se llaman como dicen sus etiquetas: `kind` (Tipo) y `subkind` (Subtipo), así la IA que lee el modelo los encuentra por cualquiera de los dos. La actualización pasa el antiguo concepto de cada facturable a `kind`; no se pierde nada.

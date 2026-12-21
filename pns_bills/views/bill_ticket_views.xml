@@ -261,6 +261,14 @@
         <field name="groups_id" eval="[(5, 0, 0)]"/>
     </record>
 
+    <!-- A tab in Scans. No group: Odoo hides it from whoever cannot read billables. -->
+    <record id="menu_scan_bill_ticket" model="ir.ui.menu">
+        <field name="name">Billable</field>
+        <field name="parent_id" ref="pns_scan.menu_scan_root"/>
+        <field name="action" ref="action_bill_ticket"/>
+        <field name="sequence">20</field>
+    </record>
+
     <record id="view_account_invoice_filter_tickets" model="ir.ui.view">
         <field name="name">account.move.bill.ticket.filter</field>
         <field name="model">account.move</field>

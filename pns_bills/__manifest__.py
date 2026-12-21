@@ -3,7 +3,7 @@
 # Copyright (C) 2026 Patanegra Soft <https://patanegra.com>
 {
     'name': 'Billables',
-    'version': '19.0.1.1.22',
+    'version': '19.0.1.1.23',
     'category': 'Accounting',
     'summary': 'Tickets, receipts and bills someone handed in, waiting for the accountant.',
     'description': """
@@ -29,6 +29,7 @@ tickets, with their files, messages and followers.
     },
     'data': [
         'security/ir.model.access.csv',
+        'security/bill_ticket_security.xml',
         'views/bill_ticket_views.xml',
         'views/res_config_settings_views.xml',
         'data/bill_ticket_data.xml',

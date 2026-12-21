@@ -2,6 +2,10 @@
 
 What changes for people who use this module, one section per published version, newest first. The heading is the git tag.
 
+## owl1-1.1.23_owl2-1.1.23_owl3-1.1.23 (2026-12-21)
+
+- Each person sees only the billables they sent or paid. Accounting managers, who manage billables in Scans, still see them all. Until now anyone in billing saw and could change everybody's tickets.
+
 ## owl1-1.1.22_owl2-1.1.22_owl3-1.1.22 (2026-12-21)
 
 - Scans gets a Billable tab next to the list of every scan, with the billables' own columns (kind, subkind, issuer, amounts) to filter and group by. Only people who can read billables see it.

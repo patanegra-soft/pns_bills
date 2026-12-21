@@ -2,6 +2,10 @@
 
 Qué cambia para quien usa este módulo, una sección por versión publicada, la más reciente primero. El encabezado es la etiqueta de git. Traducción de `CHANGELOG.md`; si difieren, manda el inglés.
 
+## owl1-1.1.23_owl2-1.1.23_owl3-1.1.23 (2026-12-21)
+
+- Cada persona ve solo los facturables que envió o pagó. Los asesores contables, que gestionan los facturables en Escaneos, los siguen viendo todos. Hasta ahora cualquiera de facturación veía y podía cambiar los tickets de todos.
+
 ## owl1-1.1.22_owl2-1.1.22_owl3-1.1.22 (2026-12-21)
 
 - Escaneos tiene una pestaña Facturables junto a la lista de todos los escaneos, con las columnas propias de los facturables (tipo, subtipo, emisor, importes) para filtrar y agrupar. Solo la ve quien puede leer facturables.

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A billable is one person's expense: each one sees what they sent or paid.
+         The group that manages billables in Scans (_scan_manager_group) sees them all. -->
+    <record id="rule_bill_ticket_own" model="ir.rule">
+        <field name="name">Billables: the ones I sent or paid</field>
+        <field name="model_id" ref="model_bill_ticket"/>
+        <field name="domain_force">['|', ('sender_id', '=', user.id), ('spender_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="rule_bill_ticket_manager" model="ir.rule">
+        <field name="name">Billables: all, for who manages them</field>
+        <field name="model_id" ref="model_bill_ticket"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('account.group_account_manager'))]"/>
+    </record>
+</odoo>

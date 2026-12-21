@@ -244,3 +244,19 @@ def test_billables_are_a_tab_in_scans():
     assert 'groups_id' not in tab
     for stack in _STACKS:
         assert 'pns_scan' in _manifest(stack)['depends']
+
+
+def test_each_one_sees_their_own_billables():
+    """A billable is one person's expense: a rule keeps it to who sent or paid it.
+
+    The group that manages billables in Scans sees them all, the same group as here.
+    """
+    rules = _read('security', 'bill_ticket_security.xml')
+    own = rules.split('id="rule_bill_ticket_own"', 1)[1].split('</record>', 1)[0]
+    assert "('sender_id', '=', user.id)" in own and "('spender_id', '=', user.id)" in own
+    assert "ref('base.group_user')" in own
+    manager = rules.split('id="rule_bill_ticket_manager"', 1)[1].split('</record>', 1)[0]
+    group = re.search(r"_scan_manager_group = '([^']+)'", _read('models', 'bill_ticket.py')).group(1)
+    assert "ref('%s')" % group in manager
+    for stack in _STACKS:
+        assert 'security/bill_ticket_security.xml' in _manifest(stack)['data']

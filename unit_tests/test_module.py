@@ -232,3 +232,15 @@ def test_nothing_comes_from_secretary_s_controller():
         if 'pns_secretary.controllers' in path.read_text(encoding='utf-8')
     ]
     assert found == []
+
+
+def test_billables_are_a_tab_in_scans():
+    """Scans lists every kind; billables keep their own columns in a tab of their own."""
+    views = _read('views', 'bill_ticket_views.xml')
+    tab = views.split('id="menu_scan_bill_ticket"', 1)[1].split('</record>', 1)[0]
+    assert 'ref="pns_scan.menu_scan_root"' in tab
+    assert 'ref="action_bill_ticket"' in tab
+    # Who sees it is who reads billables: no group of its own.
+    assert 'groups_id' not in tab
+    for stack in _STACKS:
+        assert 'pns_scan' in _manifest(stack)['depends']

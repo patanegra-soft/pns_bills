@@ -395,6 +395,7 @@ msgstr "Herramientas"
 #. module: pns_bills
 #: model:ir.actions.act_window,name:pns_bills.action_bill_ticket
 #: model:ir.ui.menu,name:pns_bills.menu_bill_ticket
+#: model:ir.ui.menu,name:pns_bills.menu_scan_bill_ticket
 msgid "Billable"
 msgstr "Facturables"
 

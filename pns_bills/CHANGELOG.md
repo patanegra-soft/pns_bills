@@ -2,6 +2,10 @@
 
 What changes for people who use this module, one section per published version, newest first. The heading is the git tag.
 
+## owl1-1.1.22_owl2-1.1.22_owl3-1.1.22 (2026-12-21)
+
+- Scans gets a Billable tab next to the list of every scan, with the billables' own columns (kind, subkind, issuer, amounts) to filter and group by. Only people who can read billables see it.
+
 ## owl1-1.1.21_owl2-1.1.21_owl3-1.1.21 (2026-12-21)
 
 - The billable's fields are named what their labels say: `kind` (Kind) and `subkind` (Subkind), so the AI that reads the model finds them by either. The update moves every billable's old concept into `kind`; nothing is lost.

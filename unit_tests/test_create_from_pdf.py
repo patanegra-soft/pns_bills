@@ -125,14 +125,14 @@ def test_the_wizard_reads_with_the_scan_context_and_keeps_the_pdf():
 
 
 def test_tools_button_on_the_billable_list():
-    assert "this.modelName !== 'bill.ticket'" in _OWL1
+    # pns_base draws the button; the module only says where and what it opens.
+    assert "model: 'bill.ticket'" in _OWL1
     assert 'pns_bills.action_bill_ticket_tools' in _OWL1
-    assert 'resModel === "bill.ticket"' in _OWL2
-    assert 'resModel === "bill.ticket"' in _OWL3
-    # Owl 3: a template only sees ``this``, and props are not declared statically.
-    assert 'onSelected.bind="this.openWizard"' in _OWL3
-    assert 't-out="this.toolsLabel"' in _OWL3
-    assert 't-esc' not in _OWL3 and 'static props' not in _OWL3
+    for src in (_OWL2, _OWL3):
+        assert 'import { addTools } from "@pns_base/js/pns_tools";' in src
+        assert 'model: "bill.ticket"' in src
+        assert 'action: "pns_bills.action_bill_ticket_tools"' in src
+        assert 'class ' not in src
     action = _VIEWS.split('id="action_bill_ticket_tools"')[1].split('</record>')[0]
     assert '>bill.ticket.tools<' in action
     assert 'view_bill_ticket_tools_form' in action

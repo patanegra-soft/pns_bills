@@ -2,6 +2,10 @@
 
 What changes for people who use this module, one section per published version, newest first. The heading is the git tag.
 
+## owl1-1.1.25_owl2-1.1.25_owl3-1.1.25 (2026-12-26)
+
+- Every Odoo version: the Tools button of the billables list is drawn by pns_base, in the same place as in the other modules. It opens the same tools.
+
 ## owl1-1.1.23_owl2-1.1.23_owl3-1.1.23 (2026-12-21)
 
 - Each person sees only the billables they sent or paid. Accounting managers, who manage billables in Scans, still see them all. Until now anyone in billing saw and could change everybody's tickets.

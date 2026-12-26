@@ -7,7 +7,7 @@
 
 {
     'name': 'Billables',
-    'version': '15.0.1.1.23',
+    'version': '15.0.1.1.25',
     'category': 'Accounting',
     'summary': 'Tickets, receipts and bills someone handed in, waiting for the accountant.',
     'description': """

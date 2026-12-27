@@ -2,6 +2,10 @@
 
 Qué cambia para quien usa este módulo, una sección por versión publicada, la más reciente primero. El encabezado es la etiqueta de git. Traducción de `CHANGELOG.md`; si difieren, manda el inglés.
 
+## owl1-1.1.26_owl2-1.1.26_owl3-1.1.26 (2026-12-27)
+
+- Quien no es de facturación ve ya sus facturables en la pestaña Facturables de Escaneos. Hasta ahora solo podía abrirla quien estaba en facturación, así que quien mandaba tickets desde el teléfono sin ese permiso no veía ninguno. Cada uno sigue viendo solo los que envió o pagó, y no puede cambiarlos.
+
 ## owl1-1.1.25_owl2-1.1.25_owl3-1.1.25 (2026-12-26)
 
 - Todas las versiones de Odoo: el botón Herramientas de la lista de facturables lo pinta pns_base, en el mismo sitio que en los demás módulos. Abre las mismas herramientas.

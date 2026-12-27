@@ -3,7 +3,7 @@
 # Copyright (C) 2026 Patanegra Soft <https://patanegra.com>
 {
     'name': 'Billables',
-    'version': '1.1.25',
+    'version': '1.1.26',
     'category': 'Accounting',
     'summary': 'Tickets, receipts and bills someone handed in, waiting for the accountant.',
     'description': """

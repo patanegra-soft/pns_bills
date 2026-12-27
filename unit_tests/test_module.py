@@ -127,7 +127,7 @@ def test_the_accountant_works_here_and_the_menu_is_no_longer_for_admins():
     assert ('access_bill_ticket_invoice,bill.ticket.invoice,model_bill_ticket,'
             'account.group_account_invoice,1,1,1,1') in acl
     assert ('access_bill_ticket_user,bill.ticket.user,model_bill_ticket,'
-            'base.group_user,0,0,1,0') in acl
+            'base.group_user,1,0,1,0') in acl
     views = _read('views', 'bill_ticket_views.xml')
     assert '<menuitem' not in views
     menu = views.split('<record id="menu_bill_ticket" model="ir.ui.menu">', 1)[1].split('</record>', 1)[0]

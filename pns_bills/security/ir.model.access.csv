@@ -1,5 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_bill_ticket_user,bill.ticket.user,model_bill_ticket,base.group_user,0,0,1,0
+access_bill_ticket_user,bill.ticket.user,model_bill_ticket,base.group_user,1,0,1,0
 access_bill_ticket_invoice,bill.ticket.invoice,model_bill_ticket,account.group_account_invoice,1,1,1,1
 access_bill_ticket_spender_invoice,bill.ticket.spender.invoice,model_bill_ticket_spender,account.group_account_invoice,1,1,1,1
 access_bill_ticket_spender_user,bill.ticket.spender.user,model_bill_ticket_spender,account.group_account_user,1,1,1,1
